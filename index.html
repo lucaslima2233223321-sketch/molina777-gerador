@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Códigos Fictícios - Molina777</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- BANNER MOLINA777 -->
+  <header class="top-banner">
+    <div class="banner-content">
+      <span class="banner-logo">Molina777</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="panel">
+      <h1>Gerador de Códigos Fictícios</h1>
+      <p class="subtitle">
+        Mesma lógica do seu script em Node.js:<br>
+        <strong>13 dígitos de prefixo</strong> → gera <strong>100.000 códigos</strong> com número, validade e CVV.
+      </p>
+
+      <form id="formGerador" class="form">
+        <div class="form-group">
+          <label for="prefixInput">Prefixo (13 dígitos):</label>
+          <input
+            type="text"
+            id="prefixInput"
+            maxlength="13"
+            placeholder="Ex: 1234567890123"
+            autocomplete="off"
+          >
+          <small class="hint">
+            Digite exatamente 13 dígitos (0–9).<br>
+            O número final ficará com 16 dígitos (prefixo + sequencial).
+          </small>
+        </div>
+
+        <div class="form-inline">
+          <div class="form-group small">
+            <label for="qtdInput">Quantidade de códigos:</label>
+            <input
+              type="number"
+              id="qtdInput"
+              min="1"
+              max="100000"
+              value="100000"
+            >
+            <small class="hint">No Node eram sempre 100.000. Aqui você pode reduzir se quiser.</small>
+          </div>
+
+          <div class="form-group small">
+            <label>Regras usadas:</label>
+            <small class="hint">
+              • 16 dígitos: prefixo(13) + sequencial(3)<br>
+              • Mês inicia em 01/26 e aumenta a cada 1000<br>
+              • Ano aumenta a cada 11.000 códigos<br>
+              • CVV (000–999), cada um repetido 3×
+            </small>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Gerar códigos</button>
+        <button type="button" id="btnBaixar" class="btn btn-outline" disabled>
+          Baixar .txt
+        </button>
+      </form>
+    </section>
+
+    <section class="results">
+      <div class="results-header">
+        <h2>Resultados</h2>
+        <span id="contagemLabel">Nenhum código gerado ainda.</span>
+      </div>
+      <textarea id="output" spellcheck="false" readonly></textarea>
+
+      <div class="sample-box" id="sampleBox" hidden>
+        <h3>Amostra (mesmo estilo do Node):</h3>
+        <pre id="sampleText"></pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
